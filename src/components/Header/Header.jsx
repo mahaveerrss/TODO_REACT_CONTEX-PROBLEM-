@@ -10,7 +10,7 @@ function Header() {
     <div
       className={`${theme(
         GlobalContext.theme.value
-      )} flex  justify-around items-center h-16 shadow-md`}
+      )} flex  justify-around items-center border-b  h-[10%] shadow-md`}
     >
       <h1 className="logo text-xl m-2 p-2  whitespace-nowrap    ">Todo App</h1>
       <div

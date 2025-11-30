@@ -7,6 +7,7 @@ export function ContextProvider({ children }) {
   const [theme, setTheme] = useState(LocalStorage.isDarkMode);
   const [todos, setTodos] = useState(LocalStorage.todos);
   const [user, setUser] = useState(LocalStorage.user);
+  const [currentWindow, setCurrentWindow] = useState("Dashboard");
 
   useEffect(() => {
    setLocalStorage('todos', todos);
@@ -27,6 +28,7 @@ export function ContextProvider({ children }) {
           theme: { value: theme, setValue: setTheme },
           todos: { value: todos, setValue: setTodos },
           user: { value: user, setValue: setUser },
+          currentWindow: { value: currentWindow, setValue: setCurrentWindow},
         }}
       >
         {children}
