@@ -6,7 +6,7 @@ import { ContextProvider } from './context/context.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-   
+
     <ContextProvider>
       <App />
     </ContextProvider>

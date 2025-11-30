@@ -21,11 +21,12 @@ function Header() {
         <input
           type="text"
           placeholder="Search..."
+          id="headerSearch"
           className={` ${
             GlobalContext.theme.value
-              ? "!bg-gray-700 !text-gray-200"
-              : "!bg-white !text-black  !border-gray-400"
-          } border         h-[90%] w-[100%] border py-3 px-4 outline-none rounded-full`}
+              ? "bg-gray-700 text-gray-200"
+              : "bg-white text-black  border-gray-400"
+          } border         h-[90%] w-full  py-3 px-4 outline-none rounded-full`}
         />
         <IoSearch
           className={`  max-sm:hidden text-[1.3rem] text-gray-400  absolute right-12   ml-auto`}
@@ -34,16 +35,16 @@ function Header() {
       <div>
            <div
         className={`${
-          GlobalContext.theme.value ? "!bg-white" : "!bg-black"
-        } text-xl m-2 p-2  whitespace-nowrap w-16 h-[36px] p-[0.180rem] cursor-pointer dark:border-slate-700 dark:bg-slate-800 border   transition-colors duration-500 border-[#e5eaf2]  rounded-full relative`}
+          GlobalContext.theme.value ? "bg-white" : "bg-black"
+        } text-xl m-2   whitespace-nowrap w-16 h-9 pt-1 cursor-pointer dark:border-slate-700 dark:bg-slate-800 border   transition-colors duration-500 border-[#e5eaf2]  rounded-full relative`}
         onClick={() => GlobalContext.theme.setValue(!GlobalContext.theme.value)}
       >
         <div
           className={`${
             GlobalContext.theme.value
-              ? "left-[5%] !bg-black"
-              : "left-[50%] !bg-white"
-          }   w-7 h-7 pb-1   absolute  flex justify-center items-center dark:bg-slate-300 transition-all duration-500 rounded-full bg-[#fff]`}
+              ? "left-[5%] bg-black"
+              : "left-[50%] bg-white"
+          }   w-7 h-7  absolute  flex justify-center items-center   transition-all duration-500 rounded-full `}
           style={{ boxShadow: "1px 2px 5px 2px rgb(0,0,0,0.1)" }}
         >
           {GlobalContext.theme.value ? "🌙" : "☀️"}
