@@ -1,12 +1,31 @@
- 
-import "./TodoList.css";
-import List from '../../sub_components/List/List.jsx';
+import React, { useState } from 'react'
+import List from '../../sub_components/List/List'
+import Data from '../../../hooks/data.js';
+import SortDropdown from '../../sub_components/SortDropDown/SortDropdown';
 
-export default function TodoList() {
+function TodoList() {
+  const [sorted,setSorted] = useState(Data);
+   const sortOptions = [
+  {
+    label: "Title (A–Z)",
+    value: "title",
+  },
+  {
+    label: "Completed",
+    value: "completed",
+  },
+  {
+    label: "Date Added",
+    value: "id",
+  },
+];
  
   return (
-   <>
-    <List arr={[]}/>
-   </>
-  );
+    <div>
+     <SortDropdown onSort={setSorted} sortOptions={sortOptions} />
+     <List arr={sorted}/>
+    </div>
+  )
 }
+
+export default TodoList

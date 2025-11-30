@@ -1,40 +1,28 @@
-import React from 'react'
+import {useState} from 'react'
  
 import List from '../../sub_components/List/List';
+import Data from '../../../hooks/data';
+import SortDropdown from '../../sub_components/SortDropDown/SortDropdown';
 
 function CompletedTodos() {
-   const todos = [
+  
+ const [sorted,setSorted] = useState(Data)
+      const sortOptions = [
   {
-    id: 1,
-    title: "Buy groceries",
-    description: "Milk, eggs, bread, fruits.",
-    completed: false
-  },
-  {
-    id: 2,
-    title: "Finish React project",
-    description: "Complete UI components and integrate API.",
-    completed: true
-  },
-  {
-    id: 3,
-    title: "Call mom",
-    description: "Check in and talk about weekend plans.",
-    completed: false
-  },
-  {
-    id: 4,
-    title: "Workout",
-    description: "45 mins cardio + strength training.",
-    completed: true
+    label: "Title (A–Z)",
+    value: "title",
   },
   
+  {
+    label: "Date Added",
+    value: "id",
+  },
 ];
-const completedTodos = todos.filter(todo => todo.completed);
+ 
   return (
     <div>
-
-      <List arr={completedTodos} />
+    <SortDropdown onSort={setSorted} sortOptions={sortOptions} />
+      <List arr={sorted} />
     </div>
   )
 }

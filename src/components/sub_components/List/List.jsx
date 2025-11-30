@@ -1,35 +1,32 @@
  
 import "./List.css";
+ 
 
-export default function List(prop) {
-  const localProps =  [
-  {
-    id: 1,
-    title: "Buy groceries",
-    description: "Milk, eggs, bread, fruits.",
-    completed: false
-  },
-  {
-    id: 2,
-    title: "Finish React project",
-    description: "Complete UI components and integrate API.",
-    completed: true
-  },
-  {
-    id: 3,
-    title: "Call mom",
-    description: "Check in and talk about weekend plans.",
-    completed: false
-  },
-  {
-    id: 4,
-    title: "Workout",
-    description: "45 mins cardio + strength training.",
-    completed: true
-  },
-  
-];
-    const todos = prop.arr || localProps.filter(todo => !todo.completed);
+export default function List({arr}) {
+ 
+  const SampleData = [
+    {
+      id: 1, 
+      title: "Sample Todo 1",
+      description: "This is a sample todo item.",
+      completed: false
+    },
+    {
+      id: 2,
+      title: "Sample Todo 2", 
+      description: "This is another sample todo item.",
+      completed: true
+    },
+    {
+      id: 3,
+      title: "Sample Todo 3",
+      description: "This is yet another sample todo item.",
+      completed: false
+    }
+
+  ];
+
+    const todos = arr ||  SampleData;
 
 
 

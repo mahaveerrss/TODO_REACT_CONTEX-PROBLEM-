@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+.sort-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+
+.sort-btn:hover {
+    background: #e0e0e0;
+}
+
+.sort-menu {
+    position: absolute;
+    margin-top: 5px;
+
+
+
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    overflow: auto;
+    z-index: 10;
+}
+
+ .sort-menu {
+    @apply flex flex-col rounded-md;
+ }
+
+.sort-menu button {
+    background:  var(--header-bg);
+    @apply w-36 p-2 text-left   focus:text-gray-700  text-sm cursor-pointer;
+}
