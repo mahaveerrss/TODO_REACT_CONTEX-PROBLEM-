@@ -1,6 +1,6 @@
 
 const localKey = 'ReactTodoAppData';
-const initialValue = { todos: [], isDarkMode: true };
+const initialValue = {user: 'Demo', todos: [], isDarkMode: true };
 export function useLocalStorage() {
      
         try {
@@ -24,16 +24,27 @@ export function useLocalStorage() {
 export function setLocalStorage(key,value) {
      const currentData = useLocalStorage();
     try {
-        if(key !== 'todos' && key !== 'isDarkMode') return;
+        
+        // !!!!! ALLOWED KEYS ONLY !!!!!!!
+        
+        if(key !== 'todos' && key !== 'isDarkMode' && key !== 'user') return;
+
+
         if(!key || value === undefined || value.length < 1) return;
+      
+        
         if(key === 'todos'){
             currentData.todos.push(value);
             window.localStorage.setItem(localKey, JSON.stringify(currentData));    
             return;
         }
-        if(key === 'isDarkMode'){
-           
+        if(key === 'isDarkMode'){   
             currentData.isDarkMode = value;
+            window.localStorage.setItem(localKey, JSON.stringify(currentData));    
+            return;
+        }
+        if(key === 'user'){         
+            currentData.user = value ;
             window.localStorage.setItem(localKey, JSON.stringify(currentData));    
             return;
         }

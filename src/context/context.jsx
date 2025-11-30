@@ -6,11 +6,19 @@ export function ContextProvider({ children }) {
   const LocalStorage = useLocalStorage();
   const [theme, setTheme] = useState(LocalStorage.isDarkMode);
   const [todos, setTodos] = useState(LocalStorage.todos);
+  const [user, setUser] = useState(LocalStorage.user);
 
   useEffect(() => {
    setLocalStorage('todos', todos);
+  }, [todos]);
+
+  useEffect(() => {
     setLocalStorage('isDarkMode', theme);
-  }, [todos,theme]);
+  }, [theme]);
+  useEffect(() => {
+    console.log("User changed:", user);
+    setLocalStorage('user', user);
+  }, [user]);
 
   return (
     <>
@@ -18,6 +26,7 @@ export function ContextProvider({ children }) {
         value={{
           theme: { value: theme, setValue: setTheme },
           todos: { value: todos, setValue: setTodos },
+          user: { value: user, setValue: setUser },
         }}
       >
         {children}
