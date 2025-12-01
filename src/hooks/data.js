@@ -4,17 +4,23 @@ import { useGlobalContext } from "../context/context";
  
 
  export  default function Data (){
-  let [data ,setData] = useState( useGlobalContext())
+   const data = useGlobalContext();
+  const  todos = data;
  
+ 
+ 
+  
+ 
+   
   
  
 
  
 
-const todos =  data.todos.value
-console.log(todos);
  
-return todos
+ 
+ 
+return  todos
 
 }
 

@@ -7,7 +7,9 @@ import SortDropdown from '../../sub_components/SortDropDown/SortDropdown';
 function CompletedTodos() {
 
   
-  const Data = DataFn().filter((e)=>(e.isCompleted))
+  const Data = DataFn().todosLocal.value.filter((e)=>(e.isCompleted))
+ 
+  
  const [sorted,setSorted] = useState(Data)
       const sortOptions = [
   {

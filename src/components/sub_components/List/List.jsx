@@ -31,7 +31,7 @@ export default function List({arr}) {
 
     const todos = arr ||  SampleData;
 
-   
+    
     
    
   return (

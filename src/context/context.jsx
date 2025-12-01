@@ -1,49 +1,51 @@
 import React, { createContext, useState, useContext, useEffect } from "react";
- import useLocalStorage ,{ setLocalStorage, } from "../hooks/localStorage";
+import useLocalStorage, { setLocalStorage } from "../hooks/localStorage";
+ 
 
 const GlobalContext = createContext({});
 export function ContextProvider({ children }) {
-  const LocalStorage= useLocalStorage();
-  const [theme, setTheme] = useState(LocalStorage.isDarkMode);
-  const [todos, setTodos] = useState(LocalStorage.todos);
-   
-  const [user, setUser] = useState(LocalStorage.user);
- 
+  
+  const [LocalStorageState,setLocalStorageState] = useState(useLocalStorage())
+  const [theme, setTheme] = useState(LocalStorageState.isDarkMode);
+  const [todos, setTodos] = useState("");
+  const [todosLocal, setTodosLocal] = useState(LocalStorageState.todos);
+
+  const [user, setUser] = useState(LocalStorageState.user);
+
   const [currentWindow, setCurrentWindow] = useState("Dashboard");
 
   useEffect(() => {
-   setTodos(todos)
-
-   console.log(useLocalStorage(),LocalStorage , "!!!!!!!!!!")
-   console.log(todos)
+      setLocalStorage("todos", todos);
+ 
+       
+    console.log(useLocalStorage())
+   
+ 
+ 
+ 
     
+ 
   }, [todos]);
+
  
- 
- 
-
-
-
-
   useEffect(() => {
-    setLocalStorage('isDarkMode', theme);
+    setLocalStorage("isDarkMode", theme);
   }, [theme]);
   useEffect(() => {
-    setLocalStorage('user', user);
+    setLocalStorage("user", user);
   }, [user]);
-  
 
   return (
     <>
       <GlobalContext.Provider
         value={{
-           
+          LocalStorageState : {value : LocalStorageState , setValue : setLocalStorageState},
           theme: { value: theme, setValue: setTheme },
           todos: { value: todos, setValue: setTodos },
+          todosLocal: { value: todosLocal, setValue: setTodosLocal },
 
           user: { value: user, setValue: setUser },
-          currentWindow: { value: currentWindow, setValue: setCurrentWindow},
-           
+          currentWindow: { value: currentWindow, setValue: setCurrentWindow },
         }}
       >
         {children}

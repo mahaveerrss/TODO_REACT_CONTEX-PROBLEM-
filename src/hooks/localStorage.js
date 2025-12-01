@@ -4,10 +4,14 @@ const initialValue = {user: 'Demo', todos: [], isDarkMode: true };
 export default function useLocalStorage() {
      
         try {
-            const item = window.localStorage.getItem(localKey);
+            let item = window.localStorage.getItem(localKey);
+            
             if(!item){
                 window.localStorage.setItem(localKey, JSON.stringify(initialValue));
-                return initialValue;
+                item = window.localStorage.getItem(localKey);
+                console.log(item,'local storage');
+                
+                return JSON.parse(item) ;
             }
             else{
               return  JSON.parse(item) 
