@@ -13,14 +13,20 @@ export default function TodoInput({ onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!title.trim()) return;
-
-    onAdd({
-      id: Date.now(),
+    if (title.trim().length > 0 || description.trim().length > 0 ){
+   
+     
+      onAdd({
+      id:  Date.now(),
       title,
       description,
       tag,
+      isComplete: false
     });
+      
+    }
+   
+  
 
     setTitle("");
     setDescription("");

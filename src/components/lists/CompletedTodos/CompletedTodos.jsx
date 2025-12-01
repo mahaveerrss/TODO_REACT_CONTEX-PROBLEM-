@@ -1,11 +1,13 @@
 import {useState} from 'react'
  
 import List from '../../sub_components/List/List';
-import Data from '../../../hooks/data';
+import DataFn from '../../../hooks/data';
 import SortDropdown from '../../sub_components/SortDropDown/SortDropdown';
 
 function CompletedTodos() {
+
   
+  const Data = DataFn().filter((e)=>(e.isCompleted))
  const [sorted,setSorted] = useState(Data)
       const sortOptions = [
   {

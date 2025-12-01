@@ -4,7 +4,7 @@ import Data from '../../../hooks/data.js';
 import SortDropdown from '../../sub_components/SortDropDown/SortDropdown';
 
 function TodoList() {
-  const [sorted,setSorted] = useState(Data);
+  const [sorted,setSorted] = useState(Data());
    const sortOptions = [
   {
     label: "Title (A–Z)",

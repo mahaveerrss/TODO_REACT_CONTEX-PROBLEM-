@@ -1,8 +1,11 @@
  
+import { useEffect } from "react";
+import { useGlobalContext } from "../../../context/context";
 import "./List.css";
  
 
 export default function List({arr}) {
+ 
  
   const SampleData = [
     {
@@ -28,12 +31,14 @@ export default function List({arr}) {
 
     const todos = arr ||  SampleData;
 
-
-
+   
+    
+   
   return (
     <div className="sticky-container text-black">
       {todos.map((todo) => (
         <div
+          id={todo.id}
           key={todo.id}
           className={`sticky-note   ${todo.completed ? "done" : ""}`}
         >

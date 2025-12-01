@@ -9,9 +9,13 @@ import SortDropdown from "../sub_components/SortDropDown/SortDropdown";
 
 export default function Dashboard() {
     const GlobalContext = useGlobalContext();
+    const AddTodo = GlobalContext.todos.setValue;
     const isDarkMotde = GlobalContext.theme.value;
     const themes = theme(isDarkMotde);
-    const [sorted,setSorted] = useState(Data)
+     
+    const [sorted,setSorted] = useState(Data())
+    console.log(sorted);
+    
       const sortOptions = [
   {
     label: "Title (A–Z)",
@@ -27,13 +31,14 @@ export default function Dashboard() {
   },
 ];
 
+ 
   
 
    
 
   return (
     <div className={`dashboard flex w-full h-full ${themes}`}>
-      <TodoInput/>
+      <TodoInput onAdd={AddTodo}/>
     <div>
       <SortDropdown onSort={setSorted} sortOptions={sortOptions} />
       <List arr={sorted}/>

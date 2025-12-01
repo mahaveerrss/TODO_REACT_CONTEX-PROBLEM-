@@ -1,7 +1,7 @@
 
 const localKey = 'ReactTodoAppData';
 const initialValue = {user: 'Demo', todos: [], isDarkMode: true };
-export function useLocalStorage() {
+export default function useLocalStorage() {
      
         try {
             const item = window.localStorage.getItem(localKey);
@@ -34,6 +34,8 @@ export function setLocalStorage(key,value) {
       
         
         if(key === 'todos'){
+           
+            
             currentData.todos.push(value);
             window.localStorage.setItem(localKey, JSON.stringify(currentData));    
             return;
