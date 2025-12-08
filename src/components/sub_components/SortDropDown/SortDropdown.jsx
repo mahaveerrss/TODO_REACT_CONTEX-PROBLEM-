@@ -22,11 +22,12 @@ export default function SortDropdown( {onSort , sortOptions} ) {
        
         className={`
         p-2 rounded-md outline font-medium cursor-pointer
-        ${
-          isDarkMode
-            ? "bg-gray-700 text-gray-200 focus:outline"
-            : "focus:outline outline-black bg-gray-400 text-black border-gray-400"
-        }`}
+
+       
+           ${ isDarkMode
+              ? "  !text-gray-200 focus:!outline !bg-[#171717] outline"
+              : "focus:!outline-gray-900 focus:!outline !outline-black !bg-gray-400 !text-black outline"
+          } bg-[#1a1a1a] backdrop-blur-2xl `}
         onClick={() => setOpen(!open)}
       >
         Order By : {selectedOption} ▼
@@ -37,10 +38,15 @@ export default function SortDropdown( {onSort , sortOptions} ) {
         isDarkMode
           ? "!bg-gray-700 text-gray-200 focus:outline"
           : "focus:!outline outline-black bg-gray-400 text-black border-gray-400"
-      }  `}>
+      } rounded-[0]`}>
 
             {sortOptions?.map((option) => (
   <button
+   className={`${
+            isDarkMode
+              ? "  !text-gray-200 focus:!outline !bg-[#171717] outline"
+              : "focus:!outline-gray-900 focus:!outline !outline-black !bg-gray-400 !text-black outline"
+          } bg-[#1a1a1a]   rounded-[0] backdrop-blur-2xl `}
     key={option.value}
     onClick={() => {
       onSort((prev)=> {

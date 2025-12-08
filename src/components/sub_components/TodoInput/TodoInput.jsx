@@ -47,9 +47,9 @@ export default function TodoInput({ onAdd }) {
           placeholder="Enter todo title..."
           className={`${
             isDarkMode
-              ? "!bg-gray-700 !text-gray-200 focus:!outline"
-              : "focus:!outline !outline-black !bg-gray-400 !text-black !border-gray-400"
-          } `}
+              ? "  !text-gray-200 focus:!outline outline"
+              : "focus:!outline !outline-black !bg-gray-400 !text-black outline"
+          } bg-[#1a1a1a] backdrop-blur-2xl `}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
@@ -59,11 +59,11 @@ export default function TodoInput({ onAdd }) {
         <label>Description</label>
         <textarea
           placeholder="Write details..."
-          className={`${
-            isDarkMode
-              ? "!bg-gray-700 !text-gray-200 focus:!outline"
-              : "focus:!outline !outline-black !bg-gray-400 !text-black !border-gray-400"
-          } `}
+         className={`${
+           isDarkMode
+            ? "bg-gray-700 text-gray-200 focus:outline"
+            : "focus:outline outline-black bg-gray-400 text-black border-gray-400"}
+           ` }
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         ></textarea>
@@ -72,8 +72,11 @@ export default function TodoInput({ onAdd }) {
       <div className="field">
         <label>Tag</label>
         <select
-         className={`${isDarkMode ? "!bg-gray-700 !text-gray-200 focus:!outline"  :  "focus:!outline !outline-black !bg-gray-400 !text-black !border-gray-400"} `} 
-         value={tag} onChange={(e) => setTag(e.target.value)}>
+        className={`${
+            isDarkMode
+              ? "  !text-gray-200 focus:!outline !bg-[#171717] outline"
+              : "focus:!outline-gray-900 focus:!outline !outline-black !bg-gray-400 !text-black outline"
+          } bg-[#1a1a1a] backdrop-blur-2xl `}  value={tag} onChange={(e) => setTag(e.target.value)}>
           
           <option defaultChecked value="Work">Work</option>
           <option value="Urgent">Urgent</option>
@@ -83,7 +86,7 @@ export default function TodoInput({ onAdd }) {
         </select>
       </div>
 
-      <button className="add-btn" type="submit">
+      <button className="add-btn !text-black" type="submit">
         Add Todo
       </button>
     </form>

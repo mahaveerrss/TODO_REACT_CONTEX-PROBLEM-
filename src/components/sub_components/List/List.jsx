@@ -1,10 +1,8 @@
  
-import { useEffect } from "react";
-import { useGlobalContext } from "../../../context/context";
 import "./List.css";
  
 
-export default function List({arr}) {
+export default function List({arr,setSorted,delTodo}) {
  
  
   const SampleData = [
@@ -29,19 +27,28 @@ export default function List({arr}) {
 
   ];
 
-    const todos = arr ||  SampleData;
+    let todos = arr ||  SampleData;
+
+    function deleteTodo(index){
+      delTodo(index);
+     
+      setSorted((prev)=> {
+        return prev.filter((val,ind)=> ind != index)
+      })
+    }
 
     
     
-   
-  return (
-    <div className="sticky-container text-black">
-      {todos.map((todo) => (
+  
+    if(todos.length > 0){
+      return (<div className="sticky-container text-black">
+      {todos.map((todo,index) => (
         <div
           id={todo.id}
           key={todo.id}
           className={`sticky-note   ${todo.completed ? "done" : ""}`}
         >
+          <button onClick={()=>{deleteTodo(index)}} className="text-black hover:text-gray-700 font-bold absolute right-0 pr-1.5 top-0">x</button>
           <h3>{todo.title}</h3>
           <p>{todo.description}</p>
 
@@ -50,6 +57,9 @@ export default function List({arr}) {
           </div>
         </div>
       ))}
-    </div>
-  );
+    </div>)
+    }
+    return (
+      <h1 className="flex justify-center items-center">No Todos.</h1>
+    )
 }

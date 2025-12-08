@@ -31,18 +31,26 @@ export function setLocalStorage(key,value) {
         
         // !!!!! ALLOWED KEYS ONLY !!!!!!!
         
-        if(key !== 'todos' && key !== 'isDarkMode' && key !== 'user') return;
+        if(key !== 'todos' && key !== 'isDarkMode' && key !== 'user' && key !== "delTodo") return;
 
 
         if(!key || value === undefined || value.length < 1) return;
       
         
-        if(key === 'todos'){
-           
+        if(key === 'todos'){    
             
             currentData.todos.push(value);
             window.localStorage.setItem(localKey, JSON.stringify(currentData));    
             return;
+
+        }
+          if(key === 'delTodo'){    
+            console.log(currentData.todos)
+            currentData.todos.splice(value,1);
+            console.log(currentData.todos)
+            window.localStorage.setItem(localKey, JSON.stringify(currentData));    
+            return;
+            
         }
         if(key === 'isDarkMode'){   
             currentData.isDarkMode = value;

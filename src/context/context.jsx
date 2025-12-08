@@ -43,6 +43,7 @@ export function ContextProvider({ children }) {
           theme: { value: theme, setValue: setTheme },
           todos: { value: todos, setValue: setTodos },
           todosLocal: { value: todosLocal, setValue: setTodosLocal },
+          delTodo:(value)=> {setLocalStorage('delTodo',value)}  ,
 
           user: { value: user, setValue: setUser },
           currentWindow: { value: currentWindow, setValue: setCurrentWindow },

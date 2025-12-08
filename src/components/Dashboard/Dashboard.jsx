@@ -54,7 +54,7 @@ export default function Dashboard() {
       <TodoInput onAdd={AddTodos}/>
     <div>
       <SortDropdown onSort={setSorted} sortOptions={sortOptions} />
-      <List arr={ sorted}/>
+      <List delTodo={GC.delTodo} setSorted={setSorted} arr={ sorted}/>
     </div>
     </div>
   );

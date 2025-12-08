@@ -1,3 +1,4 @@
+
 .todo-input-box {
   background: var(--sidebar);
   border: 1px solid var(--border);
@@ -32,7 +33,7 @@
 .field input,
 .field textarea,
 .field select {
-  background: var(--header-bg);
+  
   color: var(--text);
   border: 1px solid var(--border);
   padding: 10px;
@@ -56,8 +57,9 @@ textarea {
 .add-btn {
   width: 100%;
   padding: 12px;
-  background: #4f8bff;
-  color: white;
+  background:   #999999;
+;
+  
   font-size: 15px;
   border: none;
   border-radius: 8px;
@@ -66,5 +68,12 @@ textarea {
 }
 
 .add-btn:hover {
-  background: #3e73d5;
+  background: #b3b3b3;
+}
+.add-btn:active{
+  background-color: #cccccc;
+}
+
+option{
+  
 }
