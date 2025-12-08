@@ -9,7 +9,7 @@ export default function TodoInput({ onAdd }) {
   const theme = themeFn(isDarkMode);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [tag, setTag] = useState("");
+  const [tag, setTag] = useState("Work");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -45,10 +45,10 @@ export default function TodoInput({ onAdd }) {
         <input
           type="text"
           placeholder="Enter todo title..."
-          className={`${
+         className={`${
             isDarkMode
-              ? "  !text-gray-200 focus:!outline outline"
-              : "focus:!outline !outline-black !bg-gray-400 !text-black outline"
+              ? "  !text-gray-200 focus:!outline !bg-[#171717] outline"
+              : "focus:!outline-gray-900 focus:!outline !outline-black !bg-gray-400 !text-black outline"
           } bg-[#1a1a1a] backdrop-blur-2xl `}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
@@ -59,11 +59,11 @@ export default function TodoInput({ onAdd }) {
         <label>Description</label>
         <textarea
           placeholder="Write details..."
-         className={`${
-           isDarkMode
-            ? "bg-gray-700 text-gray-200 focus:outline"
-            : "focus:outline outline-black bg-gray-400 text-black border-gray-400"}
-           ` }
+        className={`${
+            isDarkMode
+              ? "  !text-gray-200 focus:!outline !bg-[#171717] outline"
+              : "focus:!outline-gray-900 focus:!outline !outline-black !bg-gray-400 !text-black outline"
+          } bg-[#1a1a1a] backdrop-blur-2xl `}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         ></textarea>
