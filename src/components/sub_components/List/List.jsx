@@ -67,8 +67,8 @@ export default function List({arr,setSorted,delTodo,setIsEditWindowOn}) {
           <h3>{todo.title}</h3>
           <p>{todo.description}</p>
 
-          <div className={`status ${todo.completed ? "!text-green-400 !bg-black" : "!text-white !bg-gray-600"}`}>
-            {todo.completed ? "✔ Completed" : "⏳ Pending"}
+          <div className={`status ${todo.isComplete ? "!text-green-400 !bg-black" : "!text-white !bg-gray-600"}`}>
+            {todo.isComplete ? "✔ Completed" : "⏳ Pending"}
           </div>
            <button onClick={()=>{editCurrentTodo(index)}} className="text-black ml-2 !rounded-md !bg-gray-200 hover:!bg-gray-300 font-bold ">🖊️</button>
           <span className={`${tagStyles[todo.tag]} absolute bottom-0 right-1 m-1`}>{todo.tag }</span>

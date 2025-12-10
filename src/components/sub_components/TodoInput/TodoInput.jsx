@@ -21,7 +21,7 @@ export default function TodoInput({ onAdd }) {
       title,
       description,
       tag,
-      isComplete: false
+      isComplete: true
     });
       
     }
